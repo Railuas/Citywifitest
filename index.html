@@ -208,6 +208,66 @@ a.card:hover{background:rgba(255,255,255,.05)}
 /* Keep single-line labels from forcing overflow */
 #home .card strong,#home .card h3,#home .card .muted{min-width:0}
 
+
+/* Ensure no overlap from hero right column */
+.hero-side{display:none}
+#home .card strong,#home .card h3,#home .card .muted{min-width:0}
+
+
+/* Right rail directly under hero (desktop) */
+.home-rightrail{padding-top:0}
+.home-rightrail .stack{display:grid;gap:16px}
+@media (min-width: 1100px){ .home-rightrail{ margin-top: 24px } .home-rightrail .stack{ width:520px; margin-left:auto } }
+}
+@media (min-width: 1400px){ .home-rightrail{ margin-top: 32px } }
+@media (max-width: 1099px){
+  /* Mobile/tablet: just stack normally */
+  .home-rightrail{margin-top:0}
+  .home-rightrail .stack{width:auto}
+}
+
+
+/* --- Right-rail overlap fix + placement --- */
+.home-rightrail{position:relative; z-index:5}
+.home-rightrail .stack{display:grid; gap:20px; grid-auto-rows:minmax(0,auto)}
+.home-rightrail .stack > *{position:relative}
+@media (min-width:1100px){
+  /* Move the rail further up into the hero area */
+  .home-rightrail{margin-top:24px}
+  .home-rightrail .stack{width:520px; margin-left:auto}
+}
+@media (min-width:1400px){
+  .home-rightrail{margin-top:-280px}
+}
+
+
+/* Place the gauge to the right of Quick links */
+#quick-with-gauge{position:relative; z-index:6}
+.quick-with-gauge{display:grid; grid-template-columns: 1.25fr 1fr; gap:16px; align-items:start}
+.quick-with-gauge .gauge-card .card{height:100%}
+@media (max-width: 1100px){
+  .quick-with-gauge{grid-template-columns: 1fr}
+}
+/* Lower right-rail z-index so it cannot cover the gauge */
+.home-rightrail{z-index:1}
+
+
+/* --- Quick links + Gauge row (final) --- */
+#quick-with-gauge{position:relative;z-index:2}
+.quick-with-gauge{display:grid;grid-template-columns:1.2fr 1fr;gap:16px;align-items:start}
+.quick-with-gauge .gauge-card .card{height:100%}
+@media (max-width:1100px){.quick-with-gauge{grid-template-columns:1fr}}
+
+/* --- Right rail must come AFTER and never overlap --- */
+.home-rightrail{position:relative;z-index:0 !important;margin-top:32px !important}
+.home-rightrail .stack{width:520px; margin-left:auto}
+@media (max-width:1100px){
+  .home-rightrail .stack{width:auto}
+}
+
+/* Remove any stray negative margins or raised z-index from earlier tweaks */
+.hero .wrap{z-index:auto}
+
 </style>
 
 
@@ -221,22 +281,11 @@ a.card:hover{background:rgba(255,255,255,.05)}
       <svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="g2" x1="0" x2="1" y1="0" y2="1"><stop offset="0" stop-color="#4f46e5"/><stop offset="1" stop-color="#0ea5e9"/></linearGradient></defs><path d="M16 36c7-7 25-7 32 0" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/><path d="M22 30c5-5 19-5 24 0" fill="none" stroke="url(#g2)" stroke-width="4" stroke-linecap="round"/><circle cx="32" cy="42" r="3.5" fill="#ffffff"/></svg>
       <span>City Wi‑Fi</span>
     </a>
-    <nav class="menu" id="menu">
-      <a href="#home" class="active">Home</a>
-      <a href="#plans">Plans</a>
-      <a href="#topup">Top‑Up</a>
-      <a href="#business">Business</a><a href="#events">Events</a>
-      <a href="#coverage">Coverage</a>
-      <a href="#support">Support</a>
-      <a href="#contact">Contact</a>
-      <a href="#account">Account</a>
-    </nav>
+    <nav class="menu" id="menu"><a href="#home" class="active">Home</a><a href="#about">About</a><a href="https://buy.stripe.com/3csdRS5pGaDN0W4144" target="_blank" rel="noopener">Pay with Stripe</a><a href="https://pay.citywifionline.com/" target="_blank" rel="noopener">Pay Online</a><a href="https://citywifionline.com/articles/" target="_blank" rel="noopener">Articles</a><a href="#events">Events</a><a href="#business">Business</a></nav>
     <a class="btn btn--ghost" href="https://pay.citywifionline.com/" target="_blank" rel="noopener">Pay Online</a><div class="lang-switch" role="group" aria-label="Language"><button id="lang-en" class="btn btn--ghost" style="padding:8px 10px;font-weight:600">EN</button><button id="lang-es" class="btn btn--ghost" style="padding:8px 10px;font-weight:600">ES</button></div><a class="btn btn--brand" href="#plans"><span data-i18n="btn.getConnected">Get Connected</span></a>
     <button class="burger" aria-label="Open menu" aria-controls="mobile" aria-expanded="false"><span></span><span></span><span></span></button>
   </div>
-  <div id="mobile" class="mobile" hidden>
-    <a href="#home">Home</a><a href="#plans">Plans</a><a href="#topup">Top‑Up</a><a href="#business">Business</a><a href="#events">Events</a><a href="#coverage">Coverage</a><a href="#support">Support</a><a href="#contact">Contact</a><a href="#account">Account</a>
-  </div>
+  <div id="mobile" class="mobile" hidden>  <a href="#home">Home</a>  <a href="#about">About</a>  <a href="https://buy.stripe.com/3csdRS5pGaDN0W4144" target="_blank" rel="noopener">Pay with Stripe</a>  <a href="https://pay.citywifionline.com/" target="_blank" rel="noopener">Pay Online</a>  <a href="https://citywifionline.com/articles/" target="_blank" rel="noopener">Articles</a>  <a href="#events">Events</a>  <a href="#business">Business</a></div>
 </header>
 
 <main id="app">
@@ -245,7 +294,9 @@ a.card:hover{background:rgba(255,255,255,.05)}
     <div class="container wrap">
       <div class="reveal">
         <p class="eyebrow">St. Kitts & Nevis • Wireless Internet</p>
-        <h1>Fast, reliable Wi‑Fi for home & business.</h1>
+        <h1>The Best Internet Experience</h1>
+        <p class="sub" style="margin-top:6px;font-weight:700">Internet Awesomeness !</p>
+        <p class="sub">Discover why City Wi‑Fi is your best choice!</p>
         <p class="sub">No long contracts. Simple plans. Easy online checkout with secure card payments.</p>
         <div class="cta"><a class="btn btn--brand" href="#plans">See Plans</a><a class="btn btn--ghost" href="#coverage">Check Coverage</a></div>
         <ul class="muted" style="list-style:none;padding:0;margin-top:12px;display:flex;gap:16px;flex-wrap:wrap">
@@ -257,6 +308,7 @@ a.card:hover{background:rgba(255,255,255,.05)}
     <a class="card" href="#plans" style="text-decoration:none;"><strong>Double the Speed</strong><p class="muted" style="margin:6px 0 0">Our hybrid network doubles the performance of standard networks.</p></a>
     <a class="card" href="#plans" style="text-decoration:none;"><strong>Best Value</strong><p class="muted" style="margin:6px 0 0">Plans designed to give you the best value for your money.</p></a>
     <a class="card" href="#support" style="text-decoration:none;"><strong>Most Reliable</strong><p class="muted" style="margin:6px 0 0">99.9% service uptime for residential and business customers.</p></a>
+    <a class="card" href="#about" style="text-decoration:none;"><strong>#1 Recommended</strong><p class="muted" style="margin:6px 0 0">We have the highest referral rate than any other service provider.</p></a>
   </ul>
 </div>
 
@@ -341,17 +393,7 @@ a.card:hover{background:rgba(255,255,255,.05)}
       <div class="device reveal">
         <div class="screen"><div class="wave"></div></div>
         <p class="small" style="margin:8px 0 0;color:#a8b5d6">Powered by a modern wireless network</p>
-        <div class="hero-side reveal">
-<div class="card" style="margin-top:12px">
-  <h3 style="margin:0 0 8px">Live speed gauge</h3>
-  <div id="gauge" style="height:160px;position:relative"></div>
-  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
-    <button class="btn btn--ghost" id="gauge-download">Download</button>
-    <button class="btn btn--ghost" id="gauge-upload">Upload</button>
-    <button class="btn btn--ghost" id="gauge-lat">Latency</button>
-    <a class="btn btn--brand" href="https://www.speedtest.net" target="_blank" rel="noopener">Run full test</a>
-  </div>
-</div>
+        </div>
 <div class="card" style="margin-top:12px">
   <h3 style="margin:0 0 8px">What customers say</h3>
   <blockquote id="quote" class="muted" style="margin:0">“Setup was quick and the connection has been rock solid.”</blockquote>
@@ -376,39 +418,72 @@ a.card:hover{background:rgba(255,255,255,.05)}
       </div>
     </div>
   </section>
+<section class="section home-rightrail">
+  <div class="container">
+    <div class="stack">
+<div class="card" style="margin-top:12px">
+  <h3 style="margin:0 0 8px">Live speed gauge</h3>
+  <div id="gauge" style="height:160px;position:relative"></div>
+  <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:8px">
+    <button class="btn btn--ghost" id="gauge-download">Download</button>
+    <button class="btn btn--ghost" id="gauge-upload">Upload</button>
+    <button class="btn btn--ghost" id="gauge-lat">Latency</button>
+    <a class="btn btn--brand" href="https://www.speedtest.net" target="_blank" rel="noopener">Run full test</a>
+  </div>
+    </div>
+  </div>
+</section>
+
+  <!-- ABOUT -->
+  <section id="about" data-route class="section section--alt">
+    <div class="container">
+      <h2 class="section__title">About us</h2>
+      <div class="card" style="margin-bottom:16px">
+        <p>We are a Wireless Internet Provider company and our main focus is to provide our customers with the best possible internet service. Our plans are designed to give you the the best value for your money. The performance of our network helps you improve your communication at home and at the work place. Reliability, cost and speed  are  paramount in this industry and that is the very foundation on which this company is built.</p>
+      </div>
+      <div class="grid">
+        <div class="card"><h3 style="margin:0">100% Premium</h3></div>
+        <div class="card"><h3 style="margin:0">100% Dependable</h3></div>
+        <div class="card"><h3 style="margin:0">100% Dedicated</h3></div>
+        <div class="card"><h3 style="margin:0">100% Local</h3></div>
+      </div>
+    </div>
+  </section>
 
   <!-- PLANS -->
   <section id="plans" data-route class="section section--alt">
     <div class="container">
       <h2 class="section__title">Home plans</h2>
       <div class="toggle" role="tablist" aria-label="Billing period"><button class="active" id="bill-m" aria-selected="true">Monthly</button><button id="bill-y" aria-selected="false">Yearly</button></div>
+      
       <div class="pricing">
         <article class="price reveal">
-          <h3>Basic</h3><p class="muted">Everyday browsing</p>
-          <div class="amt"><span class="currency">$</span><span data-amt="basic">69</span><span class="small">/mo</span></div>
-          <ul><li>Up to 25 Mbps</li><li>Unlimited data</li><li>Free install promo</li><li>Wi‑Fi router available</li></ul>
-          <div class="actions">
-            <a class="btn btn--brand" data-checkout="basic">Checkout</a>
-            <a class="btn btn--ghost" href="#topup">Top‑up</a>
-          </div>
+          <h3>Gold</h3><p class="muted">UP TO 60Mbps Download • 30Mbps Upload</p>
+          <div class="amt"><span class="currency">$</span><span>276.12</span><span class="small">/mo</span></div>
+          <ul><li>Browsing, email, social, streaming</li><li>Multiple connected devices</li></ul>
+          <p class="small">Set Up Cost $355.30 (VAT Inclusive) • $5 Service rental Monthly</p>
+          <div class="actions"><a class="btn btn--brand" href="#signup">Sign Up Now!</a><a class="btn btn--ghost" href="https://buy.stripe.com/3csdRS5pGaDN0W4144" target="_blank" rel="noopener">Pay with Stripe</a></div>
         </article>
         <article class="price reveal">
-          <h3>Plus</h3><p class="muted">Stream & work from home</p>
-          <div class="amt"><span class="currency">$</span><span data-amt="plus">99</span><span class="small">/mo</span></div>
-          <ul><li>Up to 75 Mbps</li><li>Unlimited data</li><li>Priority support</li><li>Wi‑Fi 6 router option</li></ul>
-          <div class="actions">
-            <a class="btn btn--brand" data-checkout="plus">Checkout</a>
-            <a class="btn btn--ghost" href="#topup">Top‑up</a>
-          </div>
+          <h3>Platinum</h3><p class="muted">UP TO 80Mbps Download • 40Mbps Upload</p>
+          <div class="amt"><span class="currency">$</span><span>381.42</span><span class="small">/mo</span></div>
+          <ul><li>Multiple streams & smart devices</li><li>Gaming & fast uploads</li></ul>
+          <p class="small">Set Up Cost $355.30 (VAT Inclusive) • $5 Service rental Monthly</p>
+          <div class="actions"><a class="btn btn--brand" href="#signup">Sign Up Now!</a><a class="btn btn--ghost" href="https://buy.stripe.com/3csdRS5pGaDN0W4144" target="_blank" rel="noopener">Pay with Stripe</a></div>
         </article>
         <article class="price reveal">
-          <h3>Pro</h3><p class="muted">Heavy streaming & gamers</p>
-          <div class="amt"><span class="currency">$</span><span data-amt="pro">139</span><span class="small">/mo</span></div>
-          <ul><li>Up to 150 Mbps</li><li>Unlimited data</li><li>Gaming‑grade latency</li><li>Wi‑Fi 6 router included</li></ul>
-          <div class="actions">
-            <a class="btn btn--brand" data-checkout="pro">Checkout</a>
-            <a class="btn btn--ghost" href="#topup">Top‑up</a>
-          </div>
+          <h3>Diamond</h3><p class="muted">UP TO 100Mbps Download • 50Mbps Upload</p>
+          <div class="amt"><span class="currency">$</span><span>526.50</span><span class="small">/mo</span></div>
+          <ul><li>4K streaming, gaming, many devices</li><li>Fast uploads to cloud & social</li></ul>
+          <p class="small">Set Up Cost $355.30 (VAT Inclusive) • $5 Service rental Monthly</p>
+          <div class="actions"><a class="btn btn--brand" href="#signup">Sign Up Now!</a><a class="btn btn--ghost" href="https://buy.stripe.com/3csdRS5pGaDN0W4144" target="_blank" rel="noopener">Pay with Stripe</a></div>
+        </article>
+        <article class="price reveal">
+          <h3>Silver</h3><p class="muted">UP TO 50Mbps Download • 25Mbps Upload</p>
+          <div class="amt"><span class="currency">$</span><span>250.85</span><span class="small">/mo</span></div>
+          <ul><li>Browsing, email, social, streaming</li><li>Multiple connected devices</li></ul>
+          <p class="small">Set Up Cost $355.30 (VAT Inclusive) • $5 Service rental Monthly</p>
+          <div class="actions"><a class="btn btn--brand" href="#signup">BUY NOW</a><a class="btn btn--ghost" href="https://buy.stripe.com/3csdRS5pGaDN0W4144" target="_blank" rel="noopener">Pay with Stripe</a></div>
         </article>
       </div>
 
@@ -492,16 +567,45 @@ a.card:hover{background:rgba(255,255,255,.05)}
   </section>
 
   <!-- SUPPORT -->
+  
   <section id="support" data-route class="section section--alt">
     <div class="container">
-      <h2 class="section__title">Support & FAQ</h2>
-      <details class="faq reveal"><summary>How fast will my plan be?</summary><p>Speeds shown are typical under normal conditions. Actual performance depends on coverage, equipment, and time of day.</p></details>
-      <details class="faq reveal"><summary>Do I need a router?</summary><p>We can provide a Wi‑Fi 6 router, or you can use your own. We’ll help you set it up.</p></details>
-      <details class="faq reveal"><summary>How do I pay?</summary><p>All payments are processed on Stripe’s secure checkout pages. We never store your card details on this site.</p></details>
-      <details class="faq reveal"><summary>Can I upgrade or cancel?</summary><p>Yes — use the billing portal link below to manage your subscription.</p></details>
-      <p class="small">Try a speed test at <a href="https://www.speedtest.net" target="_blank" rel="noopener">speedtest.net</a>.</p>
+      <h2 class="section__title">FAQ — We are here to help you!</h2>
+      <details class="faq"><summary>How can I change my Wi‑Fi password?</summary><p>If you have forgotten your password or want to change it, just call customer service.</p></details>
+      <details class="faq"><summary>What form of payments do you accept?</summary><p>We accept all major credit cards, cash, check, and also online payments via web portal. <a href="https://pay.citywifionline.com/" target="_blank" rel="noopener">https://pay.citywifionline.com/</a></p></details>
+      <details class="faq"><summary>What are your service coverage areas?</summary><p>Our service is available from Basseterre to Sandy Point on the west side and Basseterre to Tabernacle on the east side including Frigate Bay.</p></details>
+      <details class="faq"><summary>What's the cost to set up?</summary><p>The Installation fee + Wireless Router is <strong>$456.30 (VAT inclusive).</strong> If you already have a compatible wireless router, set up would be <strong>$198.00 (VAT inclusive).</strong></p></details>
     </div>
   </section>
+
+
+
+  <!-- SIGNUP -->
+  <section id="signup" data-route class="section">
+    <div class="container">
+      <h2 class="section__title">Online Sign up</h2>
+      <form name="citywifi-signup" method="POST" data-netlify="true" class="card" style="display:grid;gap:12px">
+        <input type="hidden" name="form-name" value="citywifi-signup"/>
+        <label>Date*<input type="date" name="date" required></label>
+        <label>Time*<input type="time" name="time" required></label>
+        <label>Choose your Plan
+          <select name="plan">
+            <option>Silver</option>
+            <option>Gold</option>
+            <option>Platinum</option>
+            <option>Diamond</option>
+          </select>
+        </label>
+        <label>Your Full Name<input name="name" required></label>
+        <label>Contact Email<input type="email" name="email" required></label>
+        <label>Phone<input name="phone"></label>
+        <label>Service Address<textarea name="address" rows="3"></textarea></label>
+        <button class="btn btn--brand">Send Request</button>
+        <p class="small">We’ll confirm your appointment and send payment instructions if needed.</p>
+      </form>
+    </div>
+  </section>
+
 
   <!-- CONTACT -->
   <section id="contact" data-route class="section">
@@ -719,10 +823,12 @@ setLang(localStorage.getItem('lang') || 'en');
 
   // Lightweight testimonials rotator
   const QUOTES=[
-    {q:'“Setup was quick and the connection has been rock solid.”', s:'— Home user, Frigate Bay'},
-    {q:'“We streamed our entire event without a hiccup.”', s:'— Venue manager, Basseterre'},
-    {q:'“Latency is excellent; our video calls are crystal clear.”', s:'— Small business, Sandy Point'}
-  ];
+  {q:'“Anytime I have even  a slightest  issue, change my wi‑fi pass word or whatever, I can  call customer service and they get me up and running in no time.”', s:'— Denis Parker'},
+  {q:'“I have been switching from one provider to another, finally City Wi‑Fi Inc seems to be the best so far.”', s:'— Takisha Smith'},
+  {q:'“What I like about City Wi‑Fi is the fact that the service is always there.”', s:'— Roberto Jefferson'},
+  {q:'“Honestly I feel lucky to have found such a reliable service. City Wi‑Fi Internet has become an indispensable part of my daily life. Thanks!”', s:'— Randy O.'},
+  {q:'“Such Great Service! 100%”', s:'— Julianna Rand'}
+];
   let qi=0;
   setInterval(()=>{
     qi=(qi+1)%QUOTES.length;
